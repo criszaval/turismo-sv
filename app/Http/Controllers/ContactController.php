@@ -4,7 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Tourist;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Storage; // <-- agrega esta línea
+use Illuminate\Support\Facades\File;
 
 class ContactController extends Controller
 {
@@ -15,7 +15,6 @@ class ContactController extends Controller
     {
         $place = null;
 
-        // Verificar si se recibió el ID del lugar turístico
         if ($request->has('tourist')) {
             $place = Tourist::find($request->tourist);
         }
@@ -23,54 +22,71 @@ class ContactController extends Controller
         return view('contact', compact('place'));
     }
 
+
     /**
      * Procesar el formulario de contacto.
      */
-   public function store(Request $request)
-{
-    $request->validate([
-        'name' => 'required|string|max:100',
-        'email' => 'required|email',
-        'message' => 'required|string|max:500',
-    ]);
+    public function store(Request $request)
+    {
+        $request->validate([
+            'name' => 'required|string|max:100',
+            'email' => 'required|email',
+            'message' => 'required|string|max:500',
+        ]);
 
 
-    $contacto = [
-        'id' => uniqid(),
-        'name' => $request->name,
-        'email' => $request->email,
-        'message' => $request->message,
-        'created_at' => now()->format('Y-m-d H:i:s')
-    ];
+        $contacto = [
+            'id' => uniqid(),
+            'name' => $request->name,
+            'email' => $request->email,
+            'message' => $request->message,
+            'created_at' => now()->format('Y-m-d H:i:s')
+        ];
 
 
-    // Leer archivo JSON existente
-    $contactos = [];
+        $ruta = database_path('json/contactos.json');
 
-    if (Storage::exists('contactos.json')) {
-        $contactos = json_decode(
-            Storage::get('contactos.json'),
-            true
+
+        if (!File::exists(database_path('json'))) {
+            File::makeDirectory(
+                database_path('json'),
+                0755,
+                true
+            );
+        }
+
+
+        $contactos = [];
+
+        if (File::exists($ruta)) {
+            $contactos = json_decode(
+                File::get($ruta),
+                true
+            );
+
+            if (!is_array($contactos)) {
+                $contactos = [];
+            }
+        }
+
+
+        $contactos[] = $contacto;
+
+
+        File::put(
+            $ruta,
+            json_encode(
+                $contactos,
+                JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE
+            )
         );
+
+
+        return redirect()
+            ->route('tourists.index')
+            ->with(
+                'success',
+                '¡Tu solicitud de información fue enviada correctamente!'
+            );
     }
-
-
-    // Agregar nuevo contacto
-    $contactos[] = $contacto;
-
-
-    // Guardar nuevamente
-    Storage::put(
-        'contactos.json',
-        json_encode($contactos, JSON_PRETTY_PRINT)
-    );
-
-
-    return redirect()
-        ->route('tourists.index')
-        ->with(
-            'success',
-            '¡Tu solicitud de información fue enviada correctamente!'
-        );
-}
 }

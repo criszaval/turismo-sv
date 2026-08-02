@@ -217,36 +217,56 @@ Respuesta HTML al usuario
 
 
 app
- ├── Models
- │    └── Tourist.php
- │
- └── Http
-      └── Controllers
-           ├── TouristController.php
-           └── ContactController.php
+├── Models
+│   └── Tourist.php
+│
+└── Http
+    └── Controllers
+        ├── TouristController.php
+        └── ContactController.php
+
+
+database
+└── json
+    ├── tourists.json
+    └── contactos.json
 
 
 resources
- └── views
-      ├── tourists
-      │    ├── index.blade.php
-      │    └── show.blade.php
-      │
-      ├── contact.blade.php
-      └── layouts
-           └── app.blade.php
-
-
-storage
- └── app
-      ├── tourists.json
-      └── private
-           └── contactos.json
+└── views
+    ├── tourists
+    │   ├── index.blade.php
+    │   └── show.blade.php
+    │
+    ├── contact.blade.php
+    └── layouts
+        └── app.blade.php
 
 
 routes
- └── web.php
+└── web.php
 
+
+screenshots
+├── confirmacion.png
+├── detalles.png
+├── informacion.png
+└── listado.png
+
+
+README.md
+.gitignore
+composer.json
+package.json
+artisan
+
+Normalmente, en una aplicación Laravel los archivos de datos temporales o generados por la aplicación se almacenan dentro de la carpeta storage.
+
+Sin embargo, para fines académicos y de demostración del proyecto, los archivos JSON utilizados como datos de prueba fueron ubicados dentro de la carpeta database/json.
+
+Esta decisión permite que los archivos sean incluidos directamente en el repositorio de GitHub y faciliten la instalación, revisión y ejecución del proyecto por parte de otros usuarios.
+
+En un entorno de producción, estos datos podrían manejarse mediante una base de datos utilizando migraciones, modelos Eloquent y almacenamiento adecuado según las necesidades de la aplicación.
 
 
 

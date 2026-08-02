@@ -9,7 +9,7 @@ class Tourist
      */
     public static function all()
     {
-        $path = storage_path('app/tourists.json');
+        $path = database_path('json/tourists.json');
 
         if (!file_exists($path)) {
             return [];
@@ -19,6 +19,7 @@ class Tourist
 
         return json_decode($json, true);
     }
+
 
     /**
      * Buscar un lugar turístico por su ID.

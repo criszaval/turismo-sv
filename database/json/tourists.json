@@ -1,0 +1,42 @@
+[
+    {
+        "id": 1,
+        "title": "Ruta de las Flores",
+        "department": "Ahuachapán",
+        "category": "Naturaleza",
+        "price": "$15",
+        "description": "Recorrido por pueblos coloniales, gastronomía y café."
+    },
+    {
+        "id": 2,
+        "title": "Lago de Coatepeque",
+        "department": "Santa Ana",
+        "category": "Lago",
+        "price": "$10",
+        "description": "Uno de los lagos más bellos de Centroamérica."
+    },
+    {
+        "id": 3,
+        "title": "Playa El Tunco",
+        "department": "La Libertad",
+        "category": "Playa",
+        "price": "Gratis",
+        "description": "Destino ideal para surfistas."
+    },
+    {
+        "id": 4,
+        "title": "Parque Nacional El Boquerón",
+        "department": "San Salvador",
+        "category": "Volcán",
+        "price": "$2",
+        "description": "Mirador del cráter del volcán de San Salvador."
+    },
+    {
+        "id": 5,
+        "title": "Suchitoto",
+        "department": "Cuscatlán",
+        "category": "Pueblo",
+        "price": "Gratis",
+        "description": "Ciudad colonial llena de historia."
+    }
+]

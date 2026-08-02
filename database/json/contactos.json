@@ -1,0 +1,23 @@
+[
+    {
+        "id": "6a6e8ef6e37f9",
+        "name": "Cristofer Zavala",
+        "email": "zcristofer993@gmail.com",
+        "message": "hola esta es una prueba",
+        "created_at": "2026-08-02 00:27:34"
+    },
+    {
+        "id": "6a6e91618c7f2",
+        "name": "Cristofer Zavala",
+        "email": "zcristofer993@gmail.com",
+        "message": "necesito mas informacion",
+        "created_at": "2026-08-02 00:37:53"
+    },
+    {
+        "id": "6a6e9422e9ff9",
+        "name": "Cristofer Zavala3232",
+        "email": "zcristofer993@gmail.com",
+        "message": "hola",
+        "created_at": "2026-08-02 00:49:38"
+    }
+]
